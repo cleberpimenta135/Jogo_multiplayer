@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>2 Player - Distribuído</title>
+<style>
+  body { margin:0; font-family: Arial, sans-serif; display:flex; flex-direction:column; align-items:center; background:#111; color:#fff; }
+  h3 { margin-top:16px; color:#fff; }
+  .wrap { position:relative; margin-top:10px; }
+  canvas { background:#000; display:block; border:1px solid #444; }
+  #info { color:#fff; margin-top:8px; text-align:center; max-width:600px; }
+  /* overlay botão para reiniciar/prompt */
+  #joinBtn {
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    background: rgba(0,0,0,0.6);
+    color:#fff;
+    padding:10px 12px;
+    border-radius:6px;
+    border:1px solid #666;
+    cursor:pointer;
+    font-size:14px;
+  }
+  #joinBtn:hover { background: rgba(255,255,255,0.06); }
+</style>
+</head>
+<body>
+  <h3>Jogo multiplayer — movimente com setas</h3>
+  <div id="info">Certifique-se de que o servidor está rodando (npm start). Ao conectar, digite o mesmo nome de sala em cada aba para jogar junto. Se nada acontecer, abra o console (F12) para ver erros.</div>
+
+  <div class="wrap">
+    <canvas id="game" width="600" height="400"></canvas>
+    <div id="joinBtn" title="Recarregar e reaplicar prompt">Recarregar / Entrar na sala</div>
+  </div>
+
+  <script>
+    // botão prático: recarrega a página para forçar novo prompt/entrada.
+    document.getElementById('joinBtn').addEventListener('click', () => {
+      location.reload();
+    });
+  </script>
+
+  <script src="client.js"></script>
+</body>
+</html>
